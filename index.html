@@ -1,32 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Joseph Admin</title>
-<meta name="theme-color" content="#080808">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Joseph Admin</title><meta name="theme-color" content="#080808">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="https://joseemerngy.github.io/Joseph_resellz/icon.png">
-<link rel="apple-touch-icon" href="https://joseemerngy.github.io/Joseph_resellz/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
-<div style="display:none">
-<div id="overlay"></div><aside id="drawer"></aside>
+<link rel="stylesheet" href="style.css?v=3">
+</head><body>
+<div style="display:none"><div id="overlay"></div><aside id="drawer"></aside>
 <main id="allPage"><input id="search"><div id="filterChips"></div><b id="statTotal"></b><b id="statAvailable"></b><b id="statCats"></b><span id="resultCount"></span><section id="grid"></section></main>
-<button id="installBtn"></button>
-</div>
+<button id="installBtn"></button></div>
+
 <header><div class="logo"><img src="https://joseemerngy.github.io/Joseph_resellz/icon.png"><div><h1>Joseph Admin</h1><p>● Private Control Room</p></div></div></header>
+
 <main id="adminPage" style="display:block">
-<section class="adminHero"><small>PRIVATE ADMIN</small><h2>Joseph Control</h2><p>Post items, create categories, mark sold.</p></section>
-<section class="panel" id="loginBox"><h3>Admin Login</h3><p>Joseph only.</p><input class="field" id="pass" type="password" inputmode="numeric" placeholder="Password"><button class="btn white" onclick="login()">Unlock Admin</button></section>
+<section class="panel" id="loginBox"><h3>Admin Login</h3><p>Joseph only.</p>
+<input class="field" id="pass" type="password" inputmode="numeric" placeholder="Password">
+<button class="btn white" onclick="login()">Unlock Admin</button></section>
+
 <div id="panel" style="display:none">
-<section class="adminStats"><div class="adminStat"><b id="aTotal">0</b><span>TOTAL ITEMS</span></div><div class="adminStat"><b id="aAvailable">0</b><span>AVAILABLE</span></div><div class="adminStat"><b id="aSold">0</b><span>SOLD</span></div><div class="adminStat"><b id="aValue">KSh 0</b><span>SHOP VALUE</span></div></section>
+
+<section class="tabPage" id="tab-dashboard">
+<div class="adminStats">
+<div class="adminStat"><b id="dMade">KSh 0</b><span>PROFIT MADE SO FAR</span></div>
+<div class="adminStat"><b id="dExpected">KSh 0</b><span>EXPECTED IF ALL SELL</span></div>
+<div class="adminStat"><b id="dNet">KSh 0</b><span>NET AFTER EXPENSES</span></div>
+<div class="adminStat"><b id="dExpenses">KSh 0</b><span>TOTAL EXPENSES</span></div>
+<div class="adminStat"><b id="aTotal">0</b><span>TOTAL ITEMS</span></div>
+<div class="adminStat"><b id="aAvailable">0</b><span>AVAILABLE</span></div>
+<div class="adminStat"><b id="aSold">0</b><span>SOLD</span></div>
+<div class="adminStat"><b id="aValue">KSh 0</b><span>SHOP VALUE</span></div>
+</div>
+<section class="panel"><h3>⚠️ Low Stock</h3><div id="lowStock"></div></section>
+<section class="panel"><h3>🏆 Best Profit Items</h3><div id="bestSellers"></div></section>
+</section>
+
+<section class="tabPage" id="tab-post" style="display:none">
 <section class="panel"><h3>Post New Item</h3>
 <label class="upload">＋ Tap to add photo<input id="photo" type="file" accept="image/*" hidden></label>
 <img id="preview">
 <input class="field" id="itemName" placeholder="Item name e.g. iPhone 11">
-<input class="field" id="itemPrice" type="number" placeholder="Price e.g. 18000">
+<input class="field" id="itemCost" type="number" placeholder="Cost price: what YOU paid e.g. 12000">
+<input class="field" id="itemPrice" type="number" placeholder="Selling price e.g. 18000">
+<input class="field" id="itemStock" type="number" value="1" placeholder="Stock quantity">
+<div class="selectedCat" id="profitPreview">Profit per item: KSh 0</div>
 <textarea class="field" id="itemDesc" placeholder="Condition, size, storage..."></textarea>
 <h4>Choose Category</h4><div class="adminChips" id="adminChips"></div>
 <div class="selectedCat">Posting in: <span id="selectedCatText">Phones</span></div>
@@ -34,10 +50,43 @@
 <div class="catCreate"><input class="field" id="newCategory" placeholder="e.g. Watches"><button class="btn white" onclick="createCategory()">+ Create</button></div>
 <button class="btn green" id="addBtn" onclick="addItem()">Post Item Online</button>
 <p id="msg"></p></section>
-<section class="panel"><h3>Manage Items</h3><div id="adminList"></div></section>
+</section>
+
+<section class="tabPage" id="tab-items" style="display:none">
+<section class="panel"><h3>Manage Items</h3>
+<input class="field" id="adminSearch" placeholder="Search items..." oninput="render()">
+<select class="field" id="adminFilter" onchange="render()">
+<option value="All">All items</option><option value="Available">Available</option>
+<option value="Sold">Sold</option><option value="Low">Low stock</option>
+<option value="Profit">Highest profit first</option></select>
+<div id="adminList"></div></section>
+</section>
+
+<section class="tabPage" id="tab-sales" style="display:none">
+<section class="panel"><h3>Sales History</h3><p id="salesSummary"></p><div id="salesList"></div></section>
+</section>
+
+<section class="tabPage" id="tab-money" style="display:none">
+<section class="panel"><h3>Add Expense</h3>
+<input class="field" id="expName" placeholder="e.g. Delivery to town">
+<input class="field" id="expAmount" type="number" placeholder="Amount e.g. 300">
+<button class="btn white" onclick="addExpense()">+ Add Expense</button>
+<div id="expList"></div></section>
+<section class="panel"><h3>Backup</h3>
+<button class="btn green" onclick="exportBackup()">Download Backup</button>
+<button class="btn white" onclick="exportCSV()">Download Sales CSV</button>
+<label class="upload">Restore Backup<input id="restoreFile" type="file" accept=".json" hidden></label>
+</section>
 <button class="btn red" onclick="location.reload()">Lock Admin</button>
-</div>
-</main>
-<script src="app.js?v=2"></script>
-</body>
-</html>
+</section>
+
+<nav class="adminNav">
+<button data-tab="dashboard" class="active" onclick="showTab('dashboard')"><b>📊</b>Home</button>
+<button data-tab="post" onclick="showTab('post')"><b>➕</b>Post</button>
+<button data-tab="items" onclick="showTab('items')"><b>📦</b>Items</button>
+<button data-tab="sales" onclick="showTab('sales')"><b>💰</b>Sales</button>
+<button data-tab="money" onclick="showTab('money')"><b>🧾</b>Money</button>
+</nav>
+</div></main>
+<script src="app.js?v=3"></script>
+</body></html>
