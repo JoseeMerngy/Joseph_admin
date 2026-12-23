@@ -1,8 +1,9 @@
 {
+  "id": "/Joseph_admin/",
   "name": "Joseph Admin",
   "short_name": "Joseph Admin",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/Joseph_admin/index.html",
+  "scope": "/Joseph_admin/",
   "display": "standalone",
   "background_color": "#080808",
   "theme_color": "#080808",
