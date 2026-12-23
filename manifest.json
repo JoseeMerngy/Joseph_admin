@@ -1,0 +1,17 @@
+{
+  "name": "Joseph Admin",
+  "short_name": "Joseph Admin",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "https://joseemerngy.github.io/Joseph_resellz/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
