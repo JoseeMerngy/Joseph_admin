@@ -4,21 +4,18 @@
 <title>Joseph Admin</title><meta name="theme-color" content="#080808">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="https://joseemerngy.github.io/Joseph_resellz/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="apple-touch-icon" href="https://joseemerngy.github.io/Joseph_resellz/icon.png">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <div style="display:none"><div id="overlay"></div><aside id="drawer"></aside>
 <main id="allPage"><input id="search"><div id="filterChips"></div><b id="statTotal"></b><b id="statAvailable"></b><b id="statCats"></b><span id="resultCount"></span><section id="grid"></section></main>
 <button id="installBtn"></button></div>
-
 <header><div class="logo"><img src="https://joseemerngy.github.io/Joseph_resellz/icon.png"><div><h1>Joseph Admin</h1><p>● Private Control Room</p></div></div></header>
-
 <main id="adminPage" style="display:block">
 <section class="panel" id="loginBox"><h3>Admin Login</h3><p>Joseph only.</p>
 <input class="field" id="pass" type="password" inputmode="numeric" placeholder="Password">
 <button class="btn white" onclick="login()">Unlock Admin</button></section>
-
 <div id="panel" style="display:none">
-
 <section class="tabPage" id="tab-dashboard">
 <div class="adminStats">
 <div class="adminStat"><b id="dMade">KSh 0</b><span>PROFIT MADE SO FAR</span></div>
@@ -33,7 +30,6 @@
 <section class="panel"><h3>⚠️ Low Stock</h3><div id="lowStock"></div></section>
 <section class="panel"><h3>🏆 Best Profit Items</h3><div id="bestSellers"></div></section>
 </section>
-
 <section class="tabPage" id="tab-post" style="display:none">
 <section class="panel"><h3>Post New Item</h3>
 <label class="upload">＋ Tap to add photo<input id="photo" type="file" accept="image/*" hidden></label>
@@ -51,7 +47,6 @@
 <button class="btn green" id="addBtn" onclick="addItem()">Post Item Online</button>
 <p id="msg"></p></section>
 </section>
-
 <section class="tabPage" id="tab-items" style="display:none">
 <section class="panel"><h3>Manage Items</h3>
 <input class="field" id="adminSearch" placeholder="Search items..." oninput="render()">
@@ -61,11 +56,9 @@
 <option value="Profit">Highest profit first</option></select>
 <div id="adminList"></div></section>
 </section>
-
 <section class="tabPage" id="tab-sales" style="display:none">
 <section class="panel"><h3>Sales History</h3><p id="salesSummary"></p><div id="salesList"></div></section>
 </section>
-
 <section class="tabPage" id="tab-money" style="display:none">
 <section class="panel"><h3>Add Expense</h3>
 <input class="field" id="expName" placeholder="e.g. Delivery to town">
@@ -77,9 +70,8 @@
 <button class="btn white" onclick="exportCSV()">Download Sales CSV</button>
 <label class="upload">Restore Backup<input id="restoreFile" type="file" accept=".json" hidden></label>
 </section>
-<button class="btn red" onclick="location.reload()">Lock Admin</button>
+<button class="btn red" onclick="lockAdmin()">Lock Admin</button>
 </section>
-
 <nav class="adminNav">
 <button data-tab="dashboard" class="active" onclick="showTab('dashboard')"><b>📊</b>Home</button>
 <button data-tab="post" onclick="showTab('post')"><b>➕</b>Post</button>
@@ -88,5 +80,5 @@
 <button data-tab="money" onclick="showTab('money')"><b>🧾</b>Money</button>
 </nav>
 </div></main>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
