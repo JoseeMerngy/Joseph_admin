@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER="254140658039";
+const ADMIN_PASSWORD="1234";
 const API="https://tvbnvvcpxwvmxjxrpjqx.supabase.co/rest/v1/items";
 const KEY="sb_publishable_p3k2XcIGdVzWw-zEacyXlw_GiHSzpPF";
 const HEAD={"apikey":KEY,"Content-Type":"application/json","Prefer":"return=representation"};
