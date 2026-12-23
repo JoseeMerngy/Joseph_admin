@@ -27,7 +27,8 @@ function unlock(){isAdmin=true;$("loginBox").style.display="none";$("panel").sty
 function login(){if($("pass").value===ADMIN_PASSWORD){sessionStorage.setItem("jr_logged_in","1");localStorage.removeItem("jr_logged_in");unlock()}else alert("Wrong password")}
 function lockAdmin(){sessionStorage.removeItem("jr_logged_in");localStorage.removeItem("jr_logged_in");location.reload()}
 function compress(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,900/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.72))};img.src=URL.createObjectURL(file)})}
-async function load(){try{const r=await fetch(API+"?select=*&order=created_at.desc",{headers:HEAD});if(!r.ok)throw new Error(await r.text());items=(await r.json()).map(parseItem);render()}catch(e){console.log(e)}}
+let loading=false;
+async function load(){if(loading)return;loading=true;try{const r=await fetch(API+"?select=*&order=created_at.desc",{headers:HEAD});if(!r.ok)throw new Error(await r.text());items=(await r.json()).map(parseItem);if(isAdmin)render()}catch(e){console.log(e)}loading=false}
 async function addItem(){const n=$("itemName").value.trim(),pr=$("itemPrice").value.trim(),stock=Number($("itemStock").value||1);if(!photoData||!n||!pr)return alert("Add photo, name and selling price");$("addBtn").disabled=true;$("addBtn").textContent="Posting...";try{const description="["+selectedCategory+"] "+$("itemDesc").value.trim()+"\n[[JR:"+JSON.stringify({stock,rq:0,ru:0})+"]]";const r=await fetch(API,{method:"POST",headers:HEAD,body:JSON.stringify({name:n,price:Number(pr),image:photoData,description})});if(!r.ok)throw new Error(await r.text());const created=await r.json();const id=created[0]&&created[0].id;if(id){priv.costs[id]=Number($("itemCost").value||0);priv.stock[id]=stock;savePriv()}$("msg").textContent="Posted "+stock+" pieces! Profit per item: "+money(pr-Number($("itemCost").value||0));$("photo").value=$("itemName").value=$("itemPrice").value=$("itemCost").value=$("itemDesc").value="";$("itemStock").value=1;photoData="";$("preview").style.display="none";await load();showTab("items")}catch(e){$("msg").textContent="Error: "+e.message}$("addBtn").disabled=false;$("addBtn").textContent="Post Item Online"}
 async function toggleSold(id,sold){
  const x=items.find(i=>i.id==id);
@@ -85,7 +86,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const upd=()=>$("profitPreview").textContent="Profit per item: "+money(Number($("itemPrice").value||0)-Number($("itemCost").value||0));
  $("itemPrice").oninput=upd;$("itemCost").oninput=upd;
  $("restoreFile").onchange=async()=>{const f=$("restoreFile").files[0];if(!f)return;priv={...priv,...JSON.parse(await f.text())};savePriv();render();alert("Backup restored")};
- renderCategories();load();setInterval(load,20000);
+ renderCategories();load();setInterval(load,2000);
  if(sessionStorage.getItem("jr_logged_in")==="1")unlock();
  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 });
